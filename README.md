@@ -13,6 +13,7 @@ For every density matrix on the symmetric space of spin $N/2$, both the fidelity
 |---|---|---|---|
 | $t=1,2,3,4$ | $N\ge t$ | [Shifted determinants give fidelity](su2-low-order-monotonicity/proof.pdf) | [Certificates by order](su2-low-order-monotonicity/README.md) |
 | $t=5$ | $N\ge5$ | [Fidelity and von Neumann monotonicity](su2-order-five-monotonicity/proof.pdf) | [Order five, including the full marginal](su2-order-five-monotonicity/README.md) · [Download](su2-order-five-monotonicity/order-five-lean.zip) |
+| $t=6$ | $N\ge6$ | [All coefficients, including the determinant](su2-order-six-monotonicity/proof.pdf) | Verified in Lean (certificates private) |
 
 **At arbitrary order.** Fix $1\le t\le N$. Fidelity monotonicity on every input implies von Neumann monotonicity for the same channel. [Proof, pp. 1–2](fidelity-implies-entropy/proof.pdf)
 
