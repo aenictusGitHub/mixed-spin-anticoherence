@@ -23,11 +23,11 @@ For every symmetric state and every `2 <= t < N`, both total and quantum fidelit
 
 [Proof and counterexamples (PDF)](fidelity-order-monotonicity/proof.pdf) · [Lean certificate](fidelity-order-monotonicity/lean/README.md) · [Download](fidelity-order-monotonicity/fidelity-order-lean.zip) · [Reproduction guide](fidelity-order-monotonicity/README.md)
 
-## Weighted cumulative spin multipoles
+## Cumulative spin multipoles
 
 For every spin $N/2$ and proper cutoff $1\le t<N$, pure spin-coherent states uniquely maximize both the cumulative multipole sum and the strengthened sum with weight $(N+t+1)/(2t+1)$ on rank $t$. The proof also gives a sufficient criterion for general rank weights and recovers the purity-based anticoherence measure.
 
-[Combined proof (PDF)](weighted-cumulative-spin-multipoles/proof.pdf) · [Lean certificate and verification](weighted-cumulative-spin-multipoles/README.md)
+[Combined proof (PDF)](cumulative-spin-multipoles/proof.pdf) · [Lean certificate and verification](cumulative-spin-multipoles/README.md)
 
 ## Spin-5/2 purity and convex roofs
 
