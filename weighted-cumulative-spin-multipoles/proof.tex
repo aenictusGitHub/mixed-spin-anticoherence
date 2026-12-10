@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor}
+\definecolor{clover}{RGB}{20,108,66}
+\usepackage[pdftitle={Coherent-state bounds for cumulative spin multipoles},colorlinks=true,urlcolor=clover,linkcolor=clover,citecolor=clover]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\title{\vspace{-2em}Coherent-state bounds for cumulative spin multipoles}
+\author{}\date{}
+\begin{document}
+\maketitle\vspace{-3em}
+Write $N=2j$ and let $T_{LM}$ be Hilbert--Schmidt orthonormal spin tensors, with $T_{00}=I/\sqrt{N+1}$. For a spin-$j$ state $\rho$, define
+\[
+ P_L(\rho)=\sum_{M=-L}^L|\tr(T_{LM}^{\dagger}\rho)|^2,\qquad
+ C_{\le t}(\rho)=\sum_{L=1}^{t}P_L(\rho),\qquad
+ \beta_N(m)=\frac{(N!)^2}{(N-m)!(N+m)!}.
+\]
+\begin{theorem}\label{main}
+For every $N\ge2$, every $1\le t<N$, and every density operator on the symmetric $N$-qubit space,
+\[
+ C_{\le t}(\rho)\le C_{\le t}(\rho_{\rm coh})
+ =\frac{N}{N+1}-\beta_N(t+1).
+\]
+Equality holds exactly for the pure spin-coherent states.
+\end{theorem}
+
+\begin{theorem}[Extra weight at the cutoff]\label{thm:cutoff}
+For every $1\le t<N$, let $\kappa_t=(N+t+1)/(2t+1)$. Then
+\begin{equation}\label{eq:cutoff}
+ C_{\le t-1}(\rho)+\kappa_tP_t(\rho)\le\frac{N}{N+1},
+ \qquad C_{\le 0}(\rho)=0.
+\end{equation}
+Equality holds exactly for the pure spin-coherent states.
+\end{theorem}
+
+Coherent-state maximality at all orders was reported by Bj\"ork et al.~\cite{Bjork}. The estimate below bounds the spectral gap uniformly in the spin sector and the cutoff. Its proof identifies that sum, up to sign, with the expectation of the length parity of a random strict partition.
+
+\section{The discrete bound}
+For nonnegative integers $a,k$, put $A_k(a)=\binom ak\binom{a+k}k$, with $A_k(a)=0$ for $k>a$. Define
+\begin{equation}\label{f}
+ F_N(m,J)=\sum_{k=0}^{\min(m,J)}
+ (-1)^k\frac{A_k(m)A_k(J)}{A_k(N)}
+ \qquad(0\le m,J\le N).
+\end{equation}
+\begin{lemma}\label{finite}
+$|F_N(m,J)|\le1$, with strict inequality for $0<m,J<N$.
+\end{lemma}
+For a finite alphabet $X$ of positive numbers smaller than one, write $q_X(z)=\prod_{x\in X}(1+xz)/(1-xz)$. Let $\CT_z$ denote the constant Laurent coefficient on $|z|=1$. For two such alphabets $X,Y$, the shifted Schur measure on strict partitions $\lambda$, including the empty partition, is
+\[
+ \Pr(\lambda)=\frac{2^{-\ell(\lambda)}Q_\lambda(X)Q_\lambda(Y)}{\mathcal Z},
+ \qquad \mathcal Z=\prod_{x\in X,\,y\in Y}\frac{1+xy}{1-xy}.
+\]
+Here $\ell(\lambda)$ is the number of positive parts and $Q_\lambda$ is the Schur $Q$-function. Positivity follows from the tableau formula, and normalization from the Schur $Q$ Cauchy identity \cite{Macdonald,Matsumoto}. We need
+\begin{equation}\label{parity}
+ \CT_z q_X(z)q_Y(-z^{-1})=\mathbb E\big[(-1)^{\ell(\lambda)}\big].
+\end{equation}
+In Matsumoto's exterior-algebra conventions \cite[Sec.~3, Eqs.~(3.9), (3.13)--(3.17)]{Matsumoto}, the neutral fermion field $\psi(z)$ has constant mode $S/2$, where $S v_\lambda=(-1)^{\ell(\lambda)}v_\lambda$. Denote the vacuum by $|0\rangle$. Equation (3.17) expands $\Gamma_-(Y)|0\rangle$ as $\sum_\lambda Q_\lambda(Y)v_\lambda$ in the orthogonal basis with $\|v_\lambda\|^2=2^{-\ell(\lambda)}$. Since $\Gamma_+(X)=\Gamma_-(X)^\dagger$, inserting the basis gives $\langle0|\Gamma_+(X)S\Gamma_-(Y)|0\rangle=\mathcal Z\,\mathbb E[(-1)^{\ell(\lambda)}]$.
+The vertex commutation relations give
+\[
+ \langle0|\Gamma_+(X)\psi(z)\Gamma_-(Y)|0\rangle
+ =\mathcal Z\,q_X(z)q_Y(z^{-1})^{-1}\langle0|\psi(z)|0\rangle.
+\]
+The last vacuum expectation is $1/2$. Taking twice the constant term proves \eqref{parity}. The vertex calculation holds coefficientwise in the alphabet variables. After specialization, the Schur sum converges absolutely by the Cauchy identity, and the Laurent series converge absolutely on $|z|=1$ because every alphabet letter is smaller than one.
+
+\begin{proof}[Proof of Lemma~\ref{finite}]
+Set $d=\min(m,J)$ and $e=\max(m,J)$. Choose $c>0$ with $d<c<e+1$. Consider the constant term on $|s|=c$ of
+\begin{equation}\label{g}
+ G(s)=\prod_{a=1}^d\frac{a-s}{a+s}
+       \prod_{b=e+1}^N\frac{b+s}{b-s}.
+\end{equation}
+The residues of $G(s)/s$ inside the circle are the residue $1$ at $0$ and, for $1\le k\le d$,
+\[
+ -2\!\prod_{\substack{1\le a\le d\\a\ne k}}
+        \frac{a+k}{a-k}
+       \prod_{b=e+1}^N\frac{b-k}{b+k}
+ =(-1)^k A_k(d)\frac{A_k(e)}{A_k(N)}.
+\]
+The last product telescopes since $A_k(b-1)/A_k(b)=(b-k)/(b+k)$. Thus the constant term is $F_N(m,J)$. Take $s=cz$, $X=\{c/b:e<b\le N\}$ and $Y=\{a/c:1\le a\le d\}$ with integer $a,b$. Equation~\eqref{g} becomes $(-1)^d q_X(z)q_Y(-z^{-1})$. Equation~\eqref{parity} proves the bound. If $0<m,J<N$, both alphabets are nonempty, and $\lambda=\varnothing$ and $\lambda=(1)$ have strictly positive probabilities. Both signs then occur.
+\end{proof}
+
+\section{From the finite bound to the spin inequality}
+Put $H_t=\sum_{L=0}^t\sum_M T_{LM}\otimes T_{LM}^{\dagger}$. Its expectation on $|\psi\rangle^{\otimes2}$ is $C_{\le t}(\psi)+1/(N+1)$. Breuer's recoupling formula \cite[Eqs.~(2.7), (2.13), and (2.14)]{Breuer} gives its spin-$J$ eigenvalue
+\begin{equation}\label{eig}
+ h_J(t)=(-1)^{N+J}\sum_{L=0}^t(2L+1)c_L(J),
+ \qquad c_L(J)=\begin{Bmatrix}j&j&J\\j&j&L\end{Bmatrix}.
+\end{equation}
+Only $J=N,N-2,\ldots$ appear in the symmetric square. We henceforth restrict to these sectors, where the prefactor in \eqref{eig} is one. $H_N$ is the swap of the two spin-$j$ copies, so $h_J(N)=1$ there. At $J=N$, the factorial formula gives $c_L(N)=(N!)^2/[(N-L)!(N+L+1)!]$. Since $(2L+1)c_L(N)=\beta_N(L)-\beta_N(L+1)$, with $\beta_N(N+1):=0$, the top-sector tail is $1-h_N(m-1)=\beta_N(m)$.
+
+Set $Z_J(m)=[1-h_J(m-1)]/\beta_N(m)$, $1\le m\le N$. We show
+\begin{equation}\label{diff}
+ Z_J(m+1)-Z_J(m)=\frac{2m+1}{(N-m)\beta_N(m)}
+                  \big[1-(-1)^m F_N(m,J)\big],\qquad 1\le m<N.
+\end{equation}
+Write $R_L=(-1)^{N+J+L}(N+1)c_L(J)$. The equal-spin Racah expansion \cite[Prop.~5.6, Eq.~(34)]{CT} reads
+\[
+ R_L=\sum_{k=0}^{\min(L,J)}(-1)^k
+       \frac{A_k(L)A_k(J)}{A_k(N)}\frac{N+1}{N+k+1}.
+\]
+The identity $(L+k+1)A_k(L)=(L+1-k)A_k(L+1)$ telescopes to
+\[
+ \sum_{L=0}^{m-1}(-1)^{L-m}(2L+1)A_k(L)=-(m-k)A_k(m),
+ \qquad 0\le k\le m .
+\]
+Inserting this into the Racah expansion gives
+\[
+ \sum_{L<m}(2L+1)c_L(J)+(N+m+1)c_m(J)=(-1)^m F_N(m,J).
+\]
+Using $\beta_N(m+1)/\beta_N(m)=(N-m)/(N+m+1)$ gives \eqref{diff}.
+
+Lemma~\ref{finite} now implies that $Z_J(m)$ is nondecreasing. All symmetric sectors have $Z_J(1)=1$, since $h_J(0)=1/(N+1)$. For $J<N$ the first increment is strictly positive because
+\[
+ 1+F_N(1,J)=2\left(1-\frac{J(J+1)}{N(N+1)}\right)>0.
+\]
+Consequently the finite spectral gap obeys
+\begin{equation}\label{gap}
+ h_N(t)-h_J(t)\ \ge\
+ \beta_N(t+1)\frac{6[N(N+1)-J(J+1)]}{N^2(N-1)}>0,
+ \quad 1\le t<N,\quad J=N-2,N-4,\ldots .
+\end{equation}
+
+Equality in the first inequality of \eqref{gap} holds at $t=1$, and also at $t=2$ when $J=0$ and $N\ge4$ is even. For $J>0$ the increments are strictly positive. For $J=0$ one has $F_N(m,0)=1$, so precisely the even steps have zero increment.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A coherent vector $|u\rangle^{\otimes N}$ has its square in the spin-$N$ sector and attains $h_N(t)$. By \eqref{gap}, equality for any pure $\psi$ requires $\psi^{\otimes2}$ to lie in that same sector, which is fully symmetric on $2N$ qubits. The expectation of a swap of one qubit between the two copies is therefore one. This expectation is $\tr(\rho_1^2)$, where $\rho_1$ is the one-qubit marginal of $\psi$. A pure one-qubit marginal and permutation symmetry imply $\psi=|u\rangle^{\otimes N}$ up to phase.
+
+For a mixed state, $C_{\le t}$ is the squared norm of the vector of multipoles of ranks $1$ through $t$. Equality in the convexity bound on a pure-state ensemble requires every component to reach the maximum and all component multipole vectors to coincide. Each component is thus coherent. Its dipole is $j$ times its unit direction vector, so all components represent the same pure coherent state. Subtracting $1/(N+1)$ from $h_N(t)$ gives the stated maximum.
+\end{proof}
+The cumulative-multipole total AC measure $1-C_{\le t}(\rho)/C_{\le t}(\rho_{\rm coh})$ therefore takes values in $[0,1]$ and satisfies (T2) at every proper order. At $t=N$, every pure state has $C_{\le N}=N/(N+1)$.
+
+\section{Weighted bounds}
+Write $b_L=P_L(\rho_{\rm coh})=\beta_N(L)-\beta_N(L+1)$.
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+Let $K_t=H_t-H_{t-1}$. On the symmetric square, the eigenvalue of
+$H_{t-1}+\kappa_tK_t$ at total spin $J$ is
+\[
+ \sum_{L<t}(2L+1)c_L(J)+(N+t+1)c_t(J)=(-1)^t F_N(t,J).
+\]
+This is the Racah cutoff identity of the preceding section. Lemma~\ref{finite}
+bounds the eigenvalue above by one. Taking the expectation in $\psi^{\otimes 2}$
+and subtracting the rank-zero term $1/(N+1)$ proves \eqref{eq:cutoff} for pure
+states. The left-hand side is a positively weighted sum of squared multipoles,
+so convexity gives the same bound for mixed states.
+
+For coherent states the weighted power is \(N/(N+1)\), since \(\kappa_t b_t=\beta_N(t)\). For a pure state that attains the bound, the component of \(\psi^{\otimes2}\) in spin \(J=N-2\) must vanish. The finite-sum bound is strict in this sector for \(N\ge3\). For \(N=2\) the only proper cutoff is \(t=1\) and the eigenvalue at \(J=0\) is \(-1\).
+
+In the binary-form model, this component vanishes exactly when the Hessian of the degree-\(N\) form \(f(x,y)\) vanishes. Indeed, the second transvectant is a nonzero equivariant map to \(\operatorname{Sym}^{2N-4}(\mathbb C^2)\), and spin \(N-2\) has multiplicity one. On two identical inputs the map gives twice the Hessian determinant. With \(p(z)=f(z,1)\), this condition becomes
+\begin{equation*}
+Npp''-(N-1)(p')^2=0 .
+\end{equation*}
+The coefficient of the leading term at a finite root of multiplicity \(r\) is proportional to \(r(r-N)\). Thus \(p\) is constant or has a single root of multiplicity \(N\). In both cases \(f\) is an \(N\)th power of a linear form, so \(\psi\) is coherent. For mixed-state equality, every member of a pure-state ensemble must attain the bound and have the same weighted multipole vector. The dipole has positive weight and fixes the direction of a pure coherent state, so the ensemble represents a single coherent state.
+\end{proof}
+
+Since $(\kappa_t-1)b_t=\beta_N(t+1)$, the bound in Theorem~\ref{thm:cutoff}
+gives a tighter upper bound on $C_{\le t}(\rho)$ whenever $P_t(\rho)>b_t$.
+Together Theorems~\ref{main} and~\ref{thm:cutoff} give
+\[
+ C_{\le t}(\rho)\le\frac{N}{N+1}
+ -\max\!\bigl\{\beta_N(t+1),\, (\kappa_t-1)P_t(\rho)\bigr\}.
+\]
+
+\subsection{A sufficient condition for rank weights}
+
+\begin{theorem}[Rank weights]\label{thm:weights}
+For nonnegative rank weights \(w_1,\ldots,w_t\) with at least one positive entry, define
+\begin{equation}\label{eq:weights}
+B_m=w_m\beta_N(m+1)-\sum_{L=m+1}^{t}w_L b_L
+\qquad (1\le m\le t).
+\end{equation}
+If every \(B_m\ge 0\), then
+\begin{equation*}
+\sum_{L=1}^{t}w_L P_L(\rho)\le \sum_{L=1}^{t}w_L b_L ,
+\end{equation*}
+with equality exactly for the pure spin-coherent states.
+\end{theorem}
+
+\begin{proof}
+Let \(D_m=\sum_{L=1}^{m}(b_L-P_L(\rho))\), with \(D_0=0\), and put \(Q_m=D_m/\beta_N(m+1)\). With \(w_{t+1}=0\), two applications of summation by parts give
+\begin{equation*}
+\sum_{L=1}^{t}w_L(b_L-P_L)
+=\sum_{m=1}^{t}(w_m-w_{m+1})D_m
+=\sum_{m=1}^{t}B_m(Q_m-Q_{m-1}) .
+\end{equation*}
+The deficit in \eqref{eq:cutoff} at cutoff \(m\) is \(\kappa_m\beta_N(m+1)(Q_m-Q_{m-1})\). Hence each difference is nonnegative, and it is strictly positive at every noncoherent state. If \(r\) is the highest rank with \(w_r>0\), then \(B_r=w_r\beta_N(r+1)>0\).
+\end{proof}
+
+For nonincreasing weights, the sum on the right of \eqref{eq:weights} is bounded by \(w_m[\beta_N(m+1)-\beta_N(t+1)]\). The condition also admits increasing weights, as \eqref{eq:cutoff} shows. It yields the quantitative bound
+\begin{equation*}
+\sum_{L=1}^{t}w_L(b_L-P_L(\rho))\ge
+\frac{B_1}{\beta_N(2)}\bigl(b_1-P_1(\rho)\bigr).
+\end{equation*}
+
+\subsection{Recovering the purity-based measure}
+
+Let \(\rho_t=\tr_{N-t}\rho\) be the reduced state on \(t\) qubits. Take
+\begin{equation}\label{eq:purityweights}
+\boxed{\quad
+w_L=c_{N,t,L}^2
+=\left(\frac{t!}{N!}\right)^2
+\frac{(N-L)!(N+L+1)!}{(t-L)!(t+L+1)!},
+\qquad 1\le L\le t.\quad}
+\end{equation}
+The \((L,M)\) multipole of \(\rho_t\) is \(c_{N,t,L}\rho_{LM}\). Covariance and multiplicity one give a common rescaling at fixed \(L\). Evaluating on a coherent state gives \(w_L=b_L^{(t)}/b_L^{(N)}\), where \(b_L^{(n)}\) is the coherent power at rank \(L\) for \(n\) qubits. The factorial formula follows from this ratio.
+
+Orthonormality and the scalar component of \(\rho_t\) give
+\begin{equation*}
+\tr(\rho_t^2)=\frac{1}{t+1}+\sum_{L=1}^{t}w_LP_L(\rho),
+\qquad
+\sum_{L=1}^{t}w_Lb_L^{(N)}=\frac{t}{t+1}.
+\end{equation*}
+Thus the normalized weighted deficit is exactly the total purity-based measure,
+\begin{equation}\label{eq:puritymeasure}
+\boxed{\quad
+1-\frac{\sum_{L=1}^{t}w_LP_L(\rho)}{\sum_{L=1}^{t}w_Lb_L^{(N)}}
+=\frac{t+1}{t}\bigl(1-\tr(\rho_t^2)\bigr)
+=\mathcal A_t^{T,\mathcal P}(\rho).\quad}
+\end{equation}
+The weights decrease strictly when \(t<N\), since
+\(w_{L+1}/w_L=(t-L)(N+L+2)/[(N-L)(t+L+2)]<1\) for \(L<t\).
+They therefore satisfy \eqref{eq:weights}. The same pointwise identity on pure states gives the quantum purity measure after taking the convex roof.
+
+\subsection{All nonnegative pairs work at rank two}
+
+For every \(N\ge 3\), one has \(P_2(\rho)\le b_2\). Consequently every \((w_1,w_2)\ge 0\) gives a coherent maximum. When \(w_1>0\), the dipole bound gives the exact equality condition.
+
+For \(N=3\), the rank-2 operator \(K_2\) has the same eigenvalue \(1/4\) in the two allowed sectors \(J=3,1\), so \(P_2\) is constant on pure states. For \(N=4\), the dipole deficits in sectors \(J=2,0\) are \(7/10,1\), and the corresponding rank-2 deficits are \(1/2,-5/7\). The deficits vanish at \(J=4\). Thus a pure state at spin \(j=2\) satisfies
+\begin{equation*}
+b_2-P_2(\psi)=\frac57(D_1-2p_0),\qquad
+D_1=\frac25\left(1-\frac{\lvert\langle\mathbf J\rangle\rvert^2}{4}\right),
+\qquad p_0=\frac{|\langle\Theta\psi|\psi\rangle|^2}{5}.
+\end{equation*}
+Here \(\Theta\) is spin time reversal, and \(p_0\) is the squared projection of \(\psi^{\otimes2}\) onto the singlet. Comparing the expectations of \(\mathbf J\cdot\mathbf n\) on \(\psi\) and \(\Theta\psi\), with \(\mathbf n\) along the mean spin, gives
+\begin{equation*}
+2\lvert\langle\mathbf J\rangle\rvert
+\le 4\sqrt{1-|\langle\Theta\psi|\psi\rangle|^2}.
+\end{equation*}
+This is the trace-distance bound for two pure states with an observable of operator norm \(2\). It gives \(D_1\ge2p_0\). Convexity covers mixed states. For \(N>4\), partial trace to four qubits multiplies all rank-2 coefficients by the same scalar by covariance and multiplicity one. The scalar is nonzero because partial trace sends a coherent state to a coherent state with \(P_2>0\). This transfers the rank-2 inequality to every larger \(N\).
+
+\subsection{Counterexamples for unrestricted weights}
+
+For \(N=4\) and \(t=3\), the first three rank powers are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+State & \(P_1\) & \(P_2\) & \(P_3\) \\
+\midrule
+Spin coherent & \(2/5\) & \(2/7\) & \(1/10\) \\
+\(\lvert 2,1\rangle\) & \(1/10\) & \(1/14\) & \(2/5\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights \((1,1,2)\) give \(\lvert 2,1\rangle\) a value \(3/35\) above the coherent value. For this diagonal state, the entries follow from the normalized diagonal tensor polynomials proportional to \(J_z\), \(3J_z^2-6I\), and \(5J_z^3-17J_z\).
+
+Weights that depend on \(M\) can fail at \(N=3,t=2\). Retain only the two terms \(M=\pm2\) at rank \(2\), both with unit weight. Then \(T_{22}=J_+^2/\sqrt{24}\) up to phase. A coherent state with direction \(\mathbf n\) has \(\langle J_+^2\rangle=\tfrac32(n_x+i n_y)^2\), giving a weighted maximum of \(3/16\) over coherent states. The state \((\lvert 3/2,-3/2\rangle+\lvert 3/2,1/2\rangle)/\sqrt2\) has \(\langle J_+^2\rangle=\sqrt3\), giving \(1/4\).
+
+\begin{thebibliography}{5}
+\bibitem{Bjork} G. Bj\"ork, A. B. Klimov, P. de la Hoz, M. Grassl, G. Leuchs, and L. L. S\'anchez-Soto, Extremal quantum states and their Majorana constellations, \emph{Phys. Rev. A} \textbf{92}, 031801(R) (2015). \href{https://doi.org/10.1103/PhysRevA.92.031801}{doi:10.1103/PhysRevA.92.031801}.
+\bibitem{Matsumoto} S. Matsumoto, Correlation functions of the shifted Schur measure, \emph{J. Math. Soc. Japan} \textbf{57}, 619--637 (2005). \href{https://doi.org/10.2969/jmsj/1158241925}{doi:10.2969/jmsj/1158241925}.
+\bibitem{Macdonald} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed. (Oxford University Press, 1995), Chap.~III, Sec.~8.
+\bibitem{Breuer} H.-P. Breuer, State space structure and entanglement of rotationally invariant spin systems, \emph{J. Phys. A} \textbf{38}, 9019--9037 (2005). \href{https://arxiv.org/abs/quant-ph/0506224}{arXiv:quant-ph/0506224}.
+\bibitem{CT} J. S. Caughman and T. S. Terada, Proof of the Kresch--Tamvakis conjecture (2023). \href{https://arxiv.org/abs/2309.08869}{arXiv:2309.08869}.
+\end{thebibliography}
+\end{document}
