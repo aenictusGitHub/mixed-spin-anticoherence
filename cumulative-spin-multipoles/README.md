@@ -1,6 +1,6 @@
 # Coherent-state bounds for cumulative spin multipoles
 
-Let $P_L(\rho)=\sum_{M=-L}^{L}|\operatorname{Tr}(T_{LM}^{\dagger}\rho)|^2$ and $C_{\le t}(\rho)=\sum_{L=1}^{t}P_L(\rho)$, using Hilbert–Schmidt orthonormal spin tensors. For spin $j=N/2$ and every proper order $1\le t<N$, the two bounds are
+Let $P_L(\rho)=\sum_{M=-L}^{L}|\mathrm{Tr}(T_{LM}^{\dagger}\rho)|^2$ and $C_{\le t}(\rho)=\sum_{L=1}^{t}P_L(\rho)$, using Hilbert–Schmidt orthonormal spin tensors. For spin $j=N/2$ and every proper order $1\le t<N$, the two bounds are
 
 $$
 C_{\le t}(\rho)\le \frac{N}{N+1}-\frac{(N!)^2}{(N-t-1)!(N+t+1)!},
