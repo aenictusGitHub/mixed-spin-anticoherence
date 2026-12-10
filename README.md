@@ -29,13 +29,19 @@ For every spin $N/2$ and proper cutoff $1\le t<N$, pure spin-coherent states uni
 
 [Combined proof (PDF)](cumulative-spin-multipoles/proof.pdf) · [Lean certificate and verification](cumulative-spin-multipoles/README.md)
 
-## Spin-5/2 purity and convex roofs
+## Spin-5/2 purity thresholds and purity-based convex roofs
 
-Exact global purity optima at orders 2, 3, and 4, and exact convex roofs for the rank-four state, with coefficient data and verification programs.
+Exact global purity optima at orders 2, 3, and 4, and exact purity-based convex roofs for the rank-four state, with coefficient data and verification programs.
 
 - [Purity proofs (PDF)](spin52-purity-certificates/docs/purity-certificates.pdf)
 - [Convex-roof proofs (PDF)](spin52-purity-certificates/docs/convex-roof-certificates.pdf)
 - [Data and verification guide](spin52-purity-certificates/README.md)
+
+## Spin-5/2 fidelity convex roof
+
+For the rank-four fourth-order anticoherent state, the second-order quantum fidelity measure is the exact algebraic value $f_2=0.48684240701142439333\ldots$. The third-order value is $2f_2/3$. An optimal ensemble consists of the cat state and two five-state rotation orbits, and an interval-certified diagonal witness gives the matching global lower bound.
+
+[Exact value, attaining ensemble, and verification guide](spin52-fidelity-roof/README.md)
 
 ## Citation
 
